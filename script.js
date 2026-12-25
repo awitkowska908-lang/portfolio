@@ -1,3 +1,18 @@
+// Tryb jasny i ciemny: najpierw ustawienie systemu, potem wybór osoby
+const root=document.documentElement,tryb=document.getElementById('tryb'),sys=matchMedia('(prefers-color-scheme:dark)');
+const saved=()=>{try{return localStorage.getItem('tryb')}catch{return null}};
+const theme=t=>{root.dataset.theme=t;const k=t==='dark';
+  tryb.setAttribute('aria-label',k?tryb.dataset.jasny:tryb.dataset.ciemny);tryb.title=tryb.getAttribute('aria-label');
+  document.querySelector('meta[name=theme-color]').content=k?'#0C1A2C':'#ffffff'};
+theme(root.dataset.theme||'light');
+tryb.addEventListener('click',()=>{const t=root.dataset.theme==='dark'?'light':'dark';theme(t);try{localStorage.setItem('tryb',t)}catch{}});
+sys.addEventListener('change',()=>{if(!saved())theme(sys.matches?'dark':'light')});
+
+// Zmiana języka zostawia czytelnika w tej samej sekcji
+document.getElementById('jezyk').addEventListener('click',e=>{
+  const s=[...document.querySelectorAll('section[id],footer[id]')].filter(x=>x.getBoundingClientRect().top<innerHeight/2).pop();
+  if(s)e.currentTarget.hash=s.id;
+});
 const box=document.getElementById('cmp'),r=document.getElementById('suwak');
 const set=v=>{v=Math.max(0,Math.min(100,v));r.value=v;box.style.setProperty('--x',v+'%')};
 r.addEventListener('input',()=>set(+r.value));
