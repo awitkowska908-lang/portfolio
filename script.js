@@ -1,0 +1,11 @@
+const box=document.getElementById('cmp'),r=document.getElementById('suwak');
+const set=v=>{v=Math.max(0,Math.min(100,v));r.value=v;box.style.setProperty('--x',v+'%')};
+r.addEventListener('input',()=>set(+r.value));
+const drag=e=>{const b=box.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
+box.addEventListener('pointerdown',drag);
+box.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||e.buttons)drag(e)});
+box.addEventListener('dragstart',e=>e.preventDefault());
+const d=document.getElementById('lupa'),big=d.querySelector('img');
+document.querySelectorAll('.z').forEach(b=>b.addEventListener('click',()=>{const i=b.querySelector('img');big.src=i.src;big.alt=i.alt;d.showModal();d.scrollTo(0,0)}));
+d.querySelector('button').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
